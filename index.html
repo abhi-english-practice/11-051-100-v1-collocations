@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171019">
+<title>Vocabulary Revision</title>
+<style>
+:root{--neon:#ff27b1;--paper:#fcf8e9;--ink:#211e16;--soft:#f5eadc;--line:#d8c1ce;--accent:#78224e;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 30%,#291328,#130e15 55%,#080709 90%);color:var(--ink);font:600 16px/1.45 system-ui,sans-serif;min-height:100vh}
+.shell{width:min(1120px,calc(100% - 36px));margin:0 auto}
+.sitehead,.cardhead,.foot,.sets,.audiohead,.controls,.brand,.hints,.actions,.nav{display:flex;align-items:center;gap:10px}
+.sitehead,.cardhead,.foot,.sets,.audiohead{justify-content:space-between}
+.sitehead,.sets{color:#fdf9e8;padding:26px 0;gap:18px}
+.brand,.eyebrow,.badge,.counter,.sets label,.track,.tagline{font-size:.72rem;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
+.brand{white-space:nowrap}.mark{background:var(--neon);color:#1d1019;border-radius:11px;padding:8px;letter-spacing:-.05em;font-size:1rem}
+.counter strong,.sets strong{color:var(--neon)}
+.panel{background:var(--paper);border:3px solid var(--neon);border-radius:25px;overflow:hidden;box-shadow:0 0 31px #ff27b153}
+.cardhead{align-items:flex-start;padding:22px 27px 0}
+.cardhead h1{display:flex;align-items:center;gap:13px;margin:0;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
+.cardnum{color:var(--neon);background:#221321;border-radius:9px;font-size:1.38rem;padding:6px 15px;letter-spacing:0}
+.badge{padding:8px 13px;text-align:center;background:#fceef6;border:1px solid #dec6d9;border-radius:12px;color:#603049}
+.badge small{display:block;letter-spacing:0;text-transform:none;font-weight:550}
+.intro{margin:4px 27px 26px;color:#655b49;font-size:.9rem}
+.exercise{text-align:center;padding:0 24px 23px}
+.eyebrow{color:#806375;margin:0 0 10px}
+.player{width:min(100%,540px);margin:auto;padding:10px 13px;background:#fffdf7;border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 12px #38250910}
+.audiohead{font-size:.76rem;padding:0 2px 6px;color:#5b5341}
+audio{display:block;width:100%;height:41px}
+.controls{justify-content:space-between;flex-wrap:wrap;margin-top:6px}
+.controls label{margin-left:auto;font-size:.76rem}
+button,select{font:inherit;color:inherit;border:1px solid var(--line);background:#fffdf5;border-radius:9px;padding:7px 10px;cursor:pointer}
+button:hover:not(:disabled){background:#ffe1f2}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ad2b7d;outline-offset:2px}
+.controls button,.controls select,.hints button{font-size:.78rem}
+.prompt{max-width:960px;margin:26px auto 16px;font-size:clamp(1.65rem,4vw,3rem);font-weight:900;line-height:1.2;letter-spacing:-.047em}
+.gap{display:inline-block;width:clamp(100px,27vw,305px);height:.72em;border-bottom:5px solid #d46bae;vertical-align:-.07em}
+.hints,.actions{justify-content:center;flex-wrap:wrap}
+.hints button{border-radius:30px;background:#fff2f9;color:var(--accent)}
+.hintText{margin:8px auto;color:#68344f;font-size:.86rem}
+form{width:min(100%,585px);margin:20px auto 0}
+form label{display:block;text-align:left;margin-bottom:6px;font-size:.76rem}
+input{display:block;width:100%;border:2px solid var(--line);background:#fffdf8;border-radius:11px;padding:12px;text-align:center;font:inherit}
+.actions{margin-top:12px}
+.primary{background:var(--neon);border-color:#c91d89;color:#200e1b;font-weight:850}
+.secondary{border:2px solid #2e1a28}
+.feedback{font-size:.88rem;margin:8px 0 0;color:#844112}
+.feedback.correct{color:#285a13}
+.solution{margin:12px auto 0;width:min(100%,650px);padding:10px;background:#fff2f9;border-radius:10px}
+.solution p{margin:0 0 3px}.solution p+p{font-weight:500}
+.foot{padding:15px 26px;background:var(--soft);border-top:1px solid #e3d9bf}
+.tagline{color:#724861}.tagline::before{content:"● ";color:#ff27b1}
+.nav button{min-width:90px}
+button:disabled{opacity:.48;cursor:default}
+.sets select{color:#faf8e9;background:#231522;border-color:#5d3b55}
+@media(max-width:600px){.shell{width:calc(100% - 20px)}.sitehead,.sets{padding:14px 0}.sitehead .brand{font-size:.6rem;letter-spacing:.07em;white-space:normal}.sitehead .counter{white-space:nowrap;font-size:.62rem}.sitehead .tagline,.badge small,.foot .tagline{display:none}.cardhead{padding:15px 12px 0}.cardhead h1{font-size:.66rem;gap:7px}.badge{font-size:.54rem;padding:6px}.cardnum{padding:4px 9px}.intro{margin:8px 12px 15px}.exercise{padding:0 11px 16px}.prompt{margin:20px auto 14px}.foot{justify-content:flex-end;padding:10px 12px}.sets label{font-size:.62rem}}
+
+.shell{width:min(1420px,max(70vw,min(960px,calc(100% - 36px))))}
+.sitehead{padding:34px 0 25px}
+.sitehead .tagline{color:#e7cddd}
+.brand,.counter,.sitehead .tagline{font-size:.82rem;letter-spacing:.16em}
+.mark{padding:11px;font-size:1.2rem}
+.panel{border-width:5px;border-radius:31px}
+.cardhead{padding:30px 41px 0}
+.cardhead h1{font-size:.95rem;gap:17px}
+.cardnum{padding:7px 20px;font-size:1.65rem}
+.badge{padding:12px 21px;font-size:.82rem}
+.badge small{margin-top:3px}
+.intro{margin:4px 41px 25px;font-size:1rem}
+.eyebrow{font-size:.83rem;margin-bottom:16px}
+.player{width:min(100%,620px);padding:15px 17px;border-radius:19px}
+.audiohead{font-size:.82rem}.audiohead span:first-child::first-letter{color:#d72d95}
+audio{height:50px}
+.prompt{max-width:1110px;margin:40px auto 22px;font-size:clamp(1.65rem,3.2vw,3rem);line-height:1.28}
+.gap{width:clamp(100px,21vw,392px)}
+.hints button{font-size:.85rem;padding:10px 19px}
+.hintText{font-size:1rem}
+.hintLabel{color:#ae2578;font-size:.75em;font-weight:900;letter-spacing:.12em}
+form{width:min(100%,760px);margin-top:18px}
+form label{margin-bottom:8px}
+input{padding:14px}
+.actions button{padding:12px 18px}
+.exercise{padding-bottom:65px}
+.foot{padding:17px 35px}.nav button{padding:12px 20px}
+@media(max-width:800px){.shell{width:calc(100% - 24px)}.sitehead .tagline{display:none}.cardhead{padding:17px 17px 0}.intro{margin:8px 17px 20px}.exercise{padding:0 13px 25px}.prompt{margin:23px auto 17px}.foot{padding:11px 14px}.sitehead{padding:17px 0}.panel{border-width:3px;border-radius:23px}}
+@media(max-width:600px){.badge{padding:7px;font-size:.55rem}.cardhead h1{font-size:.66rem;gap:8px}.cardnum{padding:4px 9px;font-size:1.19rem}.eyebrow{font-size:.72rem}.sitehead .brand,.sitehead .counter{font-size:.62rem}.brand .mark{padding:8px}.intro{font-size:.86rem}.nav button{padding:8px 13px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="sitehead">
+<div class="brand"><span class="mark">AU</span><span>Abhi-Uyen / Vocabulary Revision</span></div>
+<span class="tagline">Listen · Fill the collocation · Repeat</span>
+<div class="counter">Card <strong id="counter"></strong> / 50</div>
+</header>
+<main class="panel">
+<div class="cardhead"><h1><span id="cardnum" class="cardnum"></span> Listen and complete</h1><div class="badge">No time limit<small>Listen as many times as you need</small></div></div>
+<p class="intro">Listen to the sentence. Type the missing collocation.</p>
+<div class="exercise">
+<p class="eyebrow">Play the audio · Fill in the gap</p>
+<div class="player">
+<div class="audiohead"><span>◉ Sentence audio · English</span><span class="track" id="track"></span></div>
+<audio id="audio" controls preload="metadata" aria-label="Sentence audio"></audio>
+<div class="controls">
+<button type="button" id="replay">↶ Replay from start</button>
+<button type="button" id="repeat" aria-pressed="false">↻ Repeat: OFF</button>
+<label>Speed <select id="speed"><option value=".75">0.75×</option><option selected value="1">1.0×</option><option value="1.25">1.25×</option></select></label>
+</div>
+</div>
+<p class="prompt" id="prompt"></p>
+<div class="hints"><button id="enHint" type="button" aria-expanded="false">+ Simple English hint</button><button id="viHint" type="button" aria-expanded="false">+ Vietnamese hint</button></div>
+
+<p id="enText" class="hintText" hidden><strong class="hintLabel">EN HINT · </strong><span></span></p>
+<p id="viText" class="hintText" lang="vi" hidden><strong class="hintLabel">VI HINT · </strong><span></span></p>
+<form id="practice">
+<label for="answer" class="eyebrow">Your collocation</label>
+<input id="answer" type="text" placeholder="Type what you hear…" autocomplete="off" spellcheck="false">
+<div class="actions"><button type="submit" class="primary">✓ Check my answer</button><button type="button" id="show" class="secondary" aria-expanded="false">Show Full Answer · EN + VI</button></div>
+<p id="feedback" class="feedback" role="status" hidden></p>
+</form>
+<div class="solution" id="solution" hidden><p id="fullEn"></p><p id="fullVi" lang="vi"></p></div>
+</div>
+<footer class="foot"><span class="tagline" id="audioStatus">Audio ready · Listen at your own pace</span><nav class="nav" aria-label="Card navigation"><button id="prev">← Previous</button><button id="next" class="primary">Next →</button></nav></footer>
+</main>
+<div class="sets">
+<strong id="setRange"></strong>
+<label for="jump">Jump to set <select id="jump"></select></label>
+</div>
+</div>
+<script>
+const cards = [
+  [
+    "My grandfather ",
+    "leads an active lifestyle",
+    " and walks to the market every morning.",
+    "Stays active as part of his daily life.",
+    "có lối sống năng động",
+    "Ông tôi có lối sống năng động và đi bộ ra chợ mỗi sáng."
+  ],
+  [
+    "We should ",
+    "read food labels",
+    " to find out how much sugar a product contains.",
+    "Look at the information printed on food packages.",
+    "đọc nhãn thực phẩm",
+    "Chúng ta nên đọc nhãn thực phẩm để biết sản phẩm chứa bao nhiêu đường."
+  ],
+  [
+    "My sister ",
+    "had a medical check-up",
+    " before joining the school sports team.",
+    "Went to see a doctor to make sure she was healthy.",
+    "đã đi khám sức khỏe",
+    "Chị tôi đã đi khám sức khỏe trước khi tham gia đội thể thao của trường."
+  ],
+  [
+    "I started going to bed at the same time every night to ",
+    "establish a daily routine",
+    ".",
+    "Start following a regular pattern every day.",
+    "hình thành nếp sinh hoạt đều đặn",
+    "Tôi bắt đầu đi ngủ vào cùng một giờ mỗi tối để hình thành nếp sinh hoạt đều đặn."
+  ],
+  [
+    "Joining a sports club is a good way to ",
+    "improve your physical fitness",
+    ".",
+    "Get stronger and become better able to exercise.",
+    "nâng cao thể lực",
+    "Tham gia câu lạc bộ thể thao là một cách tốt để nâng cao thể lực."
+  ],
+  [
+    "Sharing a water bottle can ",
+    "spread germs",
+    " from one person to another.",
+    "Pass tiny organisms that can make people ill.",
+    "làm lây lan mầm bệnh",
+    "Dùng chung chai nước có thể làm mầm bệnh lây từ người này sang người khác."
+  ],
+  [
+    "Beans and eggs ",
+    "provide essential nutrients",
+    " that teenagers need as they grow.",
+    "Give the body important substances it needs to grow and stay healthy.",
+    "cung cấp dưỡng chất thiết yếu",
+    "Đậu và trứng cung cấp những dưỡng chất thiết yếu mà thanh thiếu niên cần trong giai đoạn phát triển."
+  ],
+  [
+    "My brother does strength training twice a week to ",
+    "build muscle",
+    ".",
+    "Make the muscles grow through exercise.",
+    "phát triển cơ bắp",
+    "Anh trai tôi tập sức mạnh hai lần mỗi tuần để phát triển cơ bắp."
+  ],
+  [
+    "The school canteen helps students ",
+    "make healthy choices",
+    " by offering fruit as a snack.",
+    "Choose things that are good for their health.",
+    "đưa ra lựa chọn có lợi cho sức khỏe",
+    "Căng tin trường giúp học sinh lựa chọn đồ ăn có lợi cho sức khỏe bằng cách phục vụ trái cây cho bữa ăn nhẹ."
+  ],
+  [
+    "Our cooking club shows students how to ",
+    "prepare nutritious meals",
+    " on a tight budget.",
+    "Make meals that give the body what it needs to stay healthy.",
+    "chuẩn bị bữa ăn đủ dinh dưỡng",
+    "Câu lạc bộ nấu ăn của chúng tôi hướng dẫn học sinh cách chuẩn bị những bữa ăn đủ dinh dưỡng với ngân sách eo hẹp."
+  ],
+  [
+    "It took me a few weeks to ",
+    "adapt to new circumstances",
+    " after changing schools.",
+    "Get used to a different situation.",
+    "thích nghi với hoàn cảnh mới",
+    "Sau khi chuyển trường, tôi mất vài tuần để thích nghi với hoàn cảnh mới."
+  ],
+  [
+    "My brother and I ",
+    "had an argument",
+    " about whose turn it was to wash the dishes.",
+    "Disagreed and spoke angrily to each other.",
+    "đã cãi nhau",
+    "Anh trai tôi và tôi đã cãi nhau xem đến lượt ai rửa bát."
+  ],
+  [
+    "We ",
+    "share household chores",
+    " so that nobody has to do all the housework.",
+    "Divide jobs like cleaning and washing dishes among family members.",
+    "chia nhau làm việc nhà",
+    "Chúng tôi chia nhau làm việc nhà để không ai phải làm tất cả."
+  ],
+  [
+    "",
+    "Living in an extended family",
+    " allows children to spend more time with their grandparents.",
+    "Sharing a home with relatives beyond parents and children.",
+    "sống trong gia đình nhiều thế hệ",
+    "Sống trong gia đình nhiều thế hệ giúp trẻ có nhiều thời gian ở bên ông bà hơn."
+  ],
+  [
+    "My cousin ",
+    "lives in a nuclear family",
+    " with her parents and younger brother.",
+    "Lives in a household made up of parents and their children.",
+    "sống trong gia đình hạt nhân",
+    "Chị họ tôi sống trong một gia đình hạt nhân gồm bố mẹ, chị ấy và em trai."
+  ],
+  [
+    "Teenagers can ",
+    "become more independent",
+    " by learning to manage their own money.",
+    "Learn to do more things without relying on others.",
+    "trở nên tự lập hơn",
+    "Thanh thiếu niên có thể trở nên tự lập hơn bằng cách học quản lý tiền của mình."
+  ],
+  [
+    "Knocking before entering a room is one way to ",
+    "respect someone’s privacy",
+    ".",
+    "Give another person the personal space they need.",
+    "tôn trọng sự riêng tư của người khác",
+    "Gõ cửa trước khi vào phòng là một cách tôn trọng sự riêng tư của người khác."
+  ],
+  [
+    "My parents let me choose my own extracurricular activities, but I have to ",
+    "be responsible for my decisions",
+    ".",
+    "Accept the results of the choices I make.",
+    "chịu trách nhiệm về những quyết định của mình",
+    "Bố mẹ cho tôi tự chọn các hoạt động ngoại khóa, nhưng tôi phải chịu trách nhiệm về những quyết định của mình."
+  ],
+  [
+    "We ",
+    "preserve family traditions",
+    " by getting together to cook special dishes at Tet.",
+    "Keep customs alive within the family.",
+    "gìn giữ truyền thống gia đình",
+    "Chúng tôi gìn giữ truyền thống gia đình bằng cách quây quần nấu những món ăn đặc biệt vào dịp Tết."
+  ],
+  [
+    "My grandfather ",
+    "remains open-minded",
+    " when we explain why we prefer to do things differently.",
+    "Stays willing to listen to and consider different ideas.",
+    "vẫn cởi mở và sẵn lòng tiếp nhận ý kiến",
+    "Ông tôi vẫn sẵn lòng lắng nghe và tiếp nhận ý kiến của chúng tôi khi chúng tôi giải thích vì sao mình thích làm theo cách khác."
+  ],
+  [
+    "The city plans to ",
+    "provide affordable housing",
+    " for people who work near the city centre.",
+    "Make homes available at prices people can afford.",
+    "cung cấp nhà ở giá phải chăng",
+    "Thành phố dự định cung cấp nhà ở với giá phải chăng cho những người làm việc gần trung tâm."
+  ],
+  [
+    "The council ",
+    "built protected cycle lanes",
+    " to make cycling to school safer.",
+    "Made separate lanes that keep cyclists away from motor traffic.",
+    "đã xây làn xe đạp có dải phân cách",
+    "Hội đồng thành phố đã xây dựng làn đường xe đạp có dải phân cách để việc đạp xe đến trường an toàn hơn."
+  ],
+  [
+    "Many people who live outside the city ",
+    "commute by train",
+    " to avoid rush-hour traffic.",
+    "Take the train regularly to and from work.",
+    "đi làm bằng tàu",
+    "Nhiều người sống ngoài thành phố đi làm bằng tàu để tránh ùn tắc vào giờ cao điểm."
+  ],
+  [
+    "Sensors near busy roads ",
+    "monitor air quality",
+    " throughout the day.",
+    "Check how clean or polluted the air is.",
+    "theo dõi chất lượng không khí",
+    "Các cảm biến gần những tuyến đường đông xe theo dõi chất lượng không khí suốt cả ngày."
+  ],
+  [
+    "The council plans to ",
+    "create pedestrian zones",
+    " around the main shopping streets.",
+    "Set up areas mainly for people walking, with limited access for vehicles.",
+    "lập khu vực dành cho người đi bộ",
+    "Hội đồng thành phố dự định lập các khu vực dành cho người đi bộ quanh những tuyến phố mua sắm chính."
+  ],
+  [
+    "Local authorities are ",
+    "testing autonomous vehicles",
+    " on a short route near the station.",
+    "Checking how well vehicles that can drive themselves work.",
+    "đang thử nghiệm xe tự lái",
+    "Chính quyền địa phương đang thử nghiệm xe tự lái trên một tuyến đường ngắn gần nhà ga."
+  ],
+  [
+    "Traffic planners use data from road sensors to ",
+    "predict traffic patterns",
+    ".",
+    "Work out when and where roads are likely to get busy.",
+    "dự đoán tình hình lưu thông",
+    "Các nhà quy hoạch giao thông sử dụng dữ liệu từ cảm biến trên đường để dự đoán tình hình lưu thông theo thời gian và khu vực."
+  ],
+  [
+    "Our apartment building will ",
+    "install solar panels",
+    " to generate some of its own electricity.",
+    "Put in equipment that turns sunlight into electricity.",
+    "lắp các tấm pin mặt trời",
+    "Tòa chung cư của chúng tôi sẽ lắp các tấm pin mặt trời để tự sản xuất một phần điện năng sử dụng."
+  ],
+  [
+    "The architects ",
+    "designed a roof garden",
+    " where residents can grow herbs and vegetables.",
+    "Planned a place for growing plants on top of a building.",
+    "đã thiết kế khu vườn trên mái",
+    "Các kiến trúc sư đã thiết kế một khu vườn trên mái để cư dân có thể trồng rau thơm và rau xanh."
+  ],
+  [
+    "Smart city apps should ",
+    "protect users’ personal information",
+    " when they collect travel data.",
+    "Keep private details about the people using the apps safe.",
+    "bảo vệ thông tin cá nhân của người dùng",
+    "Các ứng dụng thành phố thông minh nên bảo vệ thông tin cá nhân của người dùng khi thu thập dữ liệu đi lại."
+  ],
+  [
+    "Students must ",
+    "submit an application",
+    " before they can join the ASEAN youth programme.",
+    "Send in a form formally asking to join.",
+    "nộp đơn đăng ký",
+    "Học sinh phải nộp đơn đăng ký trước khi có thể tham gia chương trình thanh niên ASEAN."
+  ],
+  [
+    "The organisers will ",
+    "interview shortlisted applicants",
+    " next week.",
+    "Ask questions to people chosen to move on to the next stage.",
+    "phỏng vấn các ứng viên đã qua vòng sơ tuyển",
+    "Ban tổ chức sẽ phỏng vấn các ứng viên đã qua vòng sơ tuyển vào tuần tới."
+  ],
+  [
+    "Students who wish to ",
+    "apply for a scholarship",
+    " need to provide a letter of recommendation.",
+    "Formally ask for money to help pay for their studies.",
+    "xin học bổng",
+    "Học sinh muốn xin học bổng cần nộp thư giới thiệu."
+  ],
+  [
+    "Two students from our school were chosen to ",
+    "represent Viet Nam",
+    " at the regional youth forum.",
+    "Take part in the event on behalf of Viet Nam.",
+    "đại diện cho Việt Nam",
+    "Hai học sinh của trường chúng tôi được chọn đại diện cho Việt Nam tại diễn đàn thanh niên khu vực."
+  ],
+  [
+    "The group task gave each applicant a chance to ",
+    "demonstrate teamwork",
+    ".",
+    "Show that they can work well with others.",
+    "thể hiện khả năng làm việc nhóm",
+    "Nhiệm vụ nhóm tạo cơ hội cho mỗi ứng viên thể hiện khả năng làm việc nhóm."
+  ],
+  [
+    "The youth forum encourages students to ",
+    "respect cultural diversity",
+    " by learning about one another’s traditions.",
+    "Value the different cultures people come from.",
+    "tôn trọng sự đa dạng văn hóa",
+    "Diễn đàn thanh niên khuyến khích học sinh tôn trọng sự đa dạng văn hóa bằng cách tìm hiểu truyền thống của nhau."
+  ],
+  [
+    "Our school will ",
+    "host a welcome event",
+    " for exchange students arriving next week.",
+    "Organise an occasion to greet people who have just arrived.",
+    "tổ chức buổi chào đón",
+    "Trường chúng tôi sẽ tổ chức một buổi chào đón các học sinh trao đổi đến vào tuần tới."
+  ],
+  [
+    "Participants will ",
+    "gain practical experience",
+    " by planning a project for their local community.",
+    "Learn by doing a real task.",
+    "tích lũy kinh nghiệm thực tế",
+    "Người tham gia sẽ tích lũy kinh nghiệm thực tế bằng cách lập kế hoạch cho một dự án phục vụ cộng đồng địa phương."
+  ],
+  [
+    "The students ",
+    "submitted a proposal",
+    " for a joint environmental project.",
+    "Sent in a plan for others to consider.",
+    "đã nộp bản đề xuất",
+    "Các học sinh đã nộp bản đề xuất cho một dự án chung về môi trường."
+  ],
+  [
+    "During the exchange, we ",
+    "participated in a workshop",
+    " on traditional music.",
+    "Took part in a session where people learn by doing activities.",
+    "đã tham gia một buổi học thực hành",
+    "Trong chương trình giao lưu, chúng tôi đã tham gia một buổi học thực hành về âm nhạc truyền thống."
+  ],
+  [
+    "Farmers in dry areas are changing what they grow to ",
+    "adapt to climate change",
+    ".",
+    "Change what they do to deal with new climate conditions.",
+    "thích ứng với biến đổi khí hậu",
+    "Nông dân ở những vùng khô hạn đang thay đổi loại cây trồng để thích ứng với biến đổi khí hậu."
+  ],
+  [
+    "The region ",
+    "experienced a severe drought",
+    " that left many farms short of water.",
+    "Went through a long period with so little rain that it caused serious problems.",
+    "đã trải qua đợt hạn hán nghiêm trọng",
+    "Khu vực này đã trải qua một đợt hạn hán nghiêm trọng khiến nhiều trang trại thiếu nước."
+  ],
+  [
+    "Local authorities planted trees along the riverbank to ",
+    "reduce the risk of flooding",
+    ".",
+    "Make it less likely that water will cover nearby land.",
+    "giảm nguy cơ ngập lụt",
+    "Chính quyền địa phương đã trồng cây dọc bờ sông để giảm nguy cơ ngập lụt."
+  ],
+  [
+    "The weather service ",
+    "issued a warning",
+    " before the storm reached the coast.",
+    "Officially told people that danger was coming.",
+    "đã phát cảnh báo",
+    "Cơ quan khí tượng đã phát cảnh báo trước khi cơn bão đổ bộ vào bờ biển."
+  ],
+  [
+    "Farmers can ",
+    "avoid burning crop waste",
+    " by turning it into compost.",
+    "Find another use for the plant material left after harvest so it does not have to be burned.",
+    "tránh đốt phụ phẩm cây trồng",
+    "Nông dân có thể tránh đốt phụ phẩm cây trồng bằng cách ủ chúng thành phân hữu cơ."
+  ],
+  [
+    "The city collects food scraps separately so that less waste is ",
+    "sent to landfill",
+    ".",
+    "Taken to a place where rubbish is buried.",
+    "được đưa đến bãi chôn lấp",
+    "Thành phố thu gom riêng thức ăn thừa để giảm lượng rác đưa đến bãi chôn lấp."
+  ],
+  [
+    "The farm installed a system to capture methane from manure and ",
+    "cut methane emissions",
+    ".",
+    "Release less of this heat-trapping gas into the air.",
+    "giảm phát thải khí mê-tan",
+    "Trang trại đã lắp đặt hệ thống thu giữ khí mê-tan từ phân gia súc để giảm phát thải khí này."
+  ],
+  [
+    "Our school is replacing old classroom lights to ",
+    "reduce energy consumption",
+    ".",
+    "Use less energy.",
+    "giảm lượng năng lượng tiêu thụ",
+    "Trường chúng tôi đang thay đèn cũ trong các lớp học để giảm lượng năng lượng tiêu thụ."
+  ],
+  [
+    "The village planted mangroves to protect the coast and ",
+    "support sustainable farming",
+    " nearby.",
+    "Help people farm in ways that protect the environment over time.",
+    "hỗ trợ canh tác bền vững",
+    "Người dân trong làng đã trồng cây ngập mặn để bảo vệ bờ biển và hỗ trợ hoạt động canh tác bền vững ở khu vực lân cận."
+  ],
+  [
+    "The students used an online tool to ",
+    "calculate the carbon footprint",
+    " of their school trip.",
+    "Work out how much greenhouse gas the trip was responsible for.",
+    "tính lượng phát thải khí nhà kính",
+    "Các học sinh đã dùng một công cụ trực tuyến để tính lượng phát thải khí nhà kính liên quan đến chuyến đi của trường."
+  ]
+];
+
+'use strict';
+
+const byId = id => document.getElementById(id);
+const pad = (number, width = 2) => String(number).padStart(width, '0');
+const audio = byId('audio');
+const answer = byId('answer');
+const prompt = byId('prompt');
+const feedback = byId('feedback');
+
+const solution = byId('solution');
+const jump = byId('jump');
+const drafts = new Map();
+const setSize = 10;
+const firstCard = 51;
+let index = 0;
+
+function rangeLabel(set) {
+  const first = set * setSize + firstCard;
+  return `Set ${pad(set + 6)} · ${pad(first)}–${pad(Math.min(first + setSize - 1, firstCard + cards.length - 1))}`;
+}
+
+for (let set = 0; set < Math.ceil(cards.length / setSize); set++) {
+  jump.add(new Option(rangeLabel(set), set));
+}
+
+function showHint(language, visible) {
+  const english = language === 'en';
+  const button = byId(language + 'Hint');
+  const hint = byId(language + 'Text');
+  const label = english ? 'English' : 'Vietnamese';
+  button.setAttribute('aria-expanded', String(visible));
+  button.textContent = visible ? `− Hide ${label} hint` : `+ ${english ? 'Simple English' : label} hint`;
+  hint.hidden = !visible;
+  hint.querySelector('span').textContent = cards[index][english ? 3 : 4];
+}
+
+function toggleSolution(visible) {
+  solution.hidden = !visible;
+  byId('show').setAttribute('aria-expanded', String(visible));
+  byId('show').textContent = visible ? 'Hide Full Answer' : 'Show Full Answer · EN + VI';
+}
+
+function render() {
+  const [before, target, after, , , vietnamese] = cards[index];
+  const track = pad(index + firstCard, 3);
+  byId('counter').textContent = pad(index + 1);
+  byId('cardnum').textContent = pad(index + firstCard);
+  byId('track').textContent = `Track ${track}`;
+  const gap = document.createElement('span');
+  gap.className = 'gap';
+  gap.setAttribute('role', 'img');
+  gap.setAttribute('aria-label', 'missing collocation');
+  prompt.replaceChildren(before, gap, after);
+
+  const highlight = document.createElement('strong');
+  highlight.textContent = target;
+  byId('fullEn').replaceChildren(before, highlight, after);
+  byId('fullVi').textContent = vietnamese;
+  answer.value = drafts.get(index) || '';
+  feedback.hidden = true;
+  showHint('en', false);
+  showHint('vi', false);
+  toggleSolution(false);
+
+  audio.pause();
+  audio.src = `${track}.mp3`;
+  audio.playbackRate = Number(byId('speed').value);
+  byId('audioStatus').textContent = 'Audio ready · Listen at your own pace';
+  byId('prev').disabled = index === 0;
+  byId('next').disabled = index === cards.length - 1;
+  jump.value = Math.floor(index / setSize);
+  byId('setRange').textContent = rangeLabel(Number(jump.value));
+}
+
+function move(to) {
+  if (to < 0 || to >= cards.length || to === index) return;
+  drafts.set(index, answer.value);
+  index = to;
+  render();
+}
+
+const normalize = value => value.toLowerCase().replace(/[‘’]/g, "'")
+  .trim().replace(/[.!?,]+$/, '').replace(/\s+/g, ' ');
+byId('practice').addEventListener('submit', event => {
+  event.preventDefault();
+  const guess = normalize(answer.value);
+  const correct = guess === normalize(cards[index][1]);
+  feedback.textContent = correct ? 'Correct!' : guess ? 'Try again. Listen for the full collocation.' : 'Type the missing collocation first.';
+  feedback.classList.toggle('correct', correct);
+  feedback.hidden = false;
+});
+byId('enHint').onclick = () => showHint('en', byId('enText').hidden);
+byId('viHint').onclick = () => showHint('vi', byId('viText').hidden);
+byId('show').onclick = () => toggleSolution(solution.hidden);
+byId('prev').onclick = () => move(index - 1);
+byId('next').onclick = () => move(index + 1);
+jump.onchange = () => move(Number(jump.value) * setSize);
+byId('speed').onchange = event => { audio.playbackRate = Number(event.target.value); };
+audio.addEventListener('loadedmetadata', () => { audio.playbackRate = Number(byId('speed').value); });
+audio.addEventListener('error', () => { byId('audioStatus').textContent = 'Audio unavailable'; });
+byId('repeat').onclick = event => {
+  audio.loop = !audio.loop;
+  event.currentTarget.setAttribute('aria-pressed', String(audio.loop));
+  event.currentTarget.textContent = `↻ Repeat: ${audio.loop ? 'ON' : 'OFF'}`;
+};
+byId('replay').onclick = async () => {
+  try {
+    audio.currentTime = 0;
+    await audio.play();
+  } catch (error) {
+    if (error.name !== 'AbortError') byId('audioStatus').textContent = 'Select Play to start the audio';
+  }
+};
+render();
+
+</script>
+</body>
+</html>
